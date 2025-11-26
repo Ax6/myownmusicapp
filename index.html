@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Own Music</title>
+  <style>
+    :root {
+      --bg: #0E0F13;
+      --surface: #171921;
+      --border: #2A2D36;
+      --hairline: #2A2D36;
+      --text: #F5F6FA;
+      --text-muted: #9BA1B2;
+      --accent: #6A7CFF;
+      --accent-pressed: #4E5FE0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      background: radial-gradient(120% 120% at 20% 20%, #171921 0%, #0E0F13 45%, #0A0B0E 100%);
+      color: var(--text);
+      font-family: "SF Pro Display", "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 20px;
+      padding: 48px 28px 40px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(23, 25, 33, 0.95), rgba(16, 17, 22, 0.95));
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .shell > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 4vw, 54px);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 32px;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    .screenshot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 26px;
+      padding: 0;
+      z-index: 0;
+    }
+
+    .screenshot-wrap::before {
+      content: "";
+      position: absolute;
+      width: 240%;
+      height: 240%;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(60% 55% at 50% 65%, rgba(106, 124, 255, 0.55), rgba(106, 124, 255, 0));
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .screenshot {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .description {
+      margin: 0 auto 28px;
+      max-width: 640px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 140ms ease, transform 140ms ease, color 140ms ease;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #0B0C12;
+      border-color: transparent;
+      box-shadow: 0 10px 25px rgba(106, 124, 255, 0.2);
+    }
+
+    .button:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .button.primary:hover {
+      background: var(--accent-pressed);
+      color: #05060B;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 32px 14px;
+      }
+
+      .shell {
+        padding: 36px 22px 32px;
+      }
+
+      .actions {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <h1>My Own Music</h1>
+    <p class="subtitle">Offline-first player for the songs you already own.</p>
+
+    <div class="screenshot-wrap">
+      <img class="screenshot" src="assets/iPhone.png" alt="My Own Music app screenshot on iPhone">
+    </div>
+
+    <p class="description">
+      Your library, your rules. Scan your device for songs, build playlists fast, and enjoy a clean playback
+      screen that stays faithful to your files—no ads, no accounts, no cloud.
+    </p>
+
+    <div class="actions">
+      <a class="button primary" href="https://apps.apple.com/app/my-own-music" target="_blank" rel="noopener">Download on the App Store</a>
+      <a class="button" href="mailto:myownmusicapp@icloud.com">Email support</a>
+    </div>
+  </main>
+</body>
+</html>
